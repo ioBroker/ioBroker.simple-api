@@ -629,6 +629,9 @@ This adapter supports the following types of authentication:
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) js-controller 8 lists the port of the web server as used by the instance only if the adapter runs on its own. Before, the port was listed as well, if the adapter runs as an extension of a web instance and opens no port
+
 ### 4.0.4 (2026-11-06)
 - (@GermanBluefox) Admin 7.6.20 or newer is required now
 
