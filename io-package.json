@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "simple-api",
-    "version": "4.0.4",
+    "version": "4.0.5",
     "news": {
+      "4.0.5": {
+        "en": "js-controller 8 lists the port of the web server as used by the instance only if the adapter runs on its own. Before, the port was listed as well, if the adapter runs as an extension of a web instance and opens no port",
+        "de": "js-controller 8 listet den Port des Webservers nur auf, wenn der Adapter eigenständig läuft. Zuvor war der Port auch aufgeführt, wenn der Adapter als Webinstanzerweiterung läuft und keinen Port öffnet",
+        "ru": "js-controller 8 перечисляет порт веб-сервера, используемый экземпляром, только если адаптер работает сам по себе. Ранее порт также указывался в списке, если адаптер работает как расширение веб-экземпляра и не открывает порта",
+        "pt": "js-controller 8 lista a porta do servidor web usada pela instância somente se o adaptador rodar sozinho. Antes, a porta também era listada se o adaptador fosse uma extensão da web e não abrisse",
+        "nl": "js-controller 8 vermeldt de poort van de webserver zoals die door de instance wordt gebruikt, alleen als de adapter zelfstandig werkt. Vroeger werd de poort ook vermeld, als de adapter werkt als een uitbreiding van een webinstance en er geen poort wordt geopend",
+        "fr": "js-controller 8 indique le port du serveur Web utilisé par l'instance uniquement si l'adaptateur fonctionne seul. Avant, le port était répertorié, si l'adaptateur est l'extension d'une instance Web et n'ouvre aucun port",
+        "it": "js-controller 8 elenca la porta del server web usata dall'istanza solo se l'adattatore è autonomo. Prima c'era anche la porta, se l'adattatore è estensione di un'istanza web e non apre porte",
+        "es": "js-controller 8 muestra el puerto del servidor web que usa la instancia solo si el adaptador funciona solo. Antes, el puerto también aparecía, si el adaptador funciona como extensión de una instancia web y no abre ningún puerto",
+        "pl": "js-controller 8 wymienia port serwera WWW jako używany przez instancję tylko wtedy, gdy adapter działa samodzielnie. Wcześniej port był również wymieniony, jeśli adapter działa jako rozszerzenie instancji internetowej i nie otwiera żadnego portu",
+        "uk": "js-controller 8 перераховує порт веб-сервера як використовується екземпляром лише в тому випадку, якщо адаптер працює самостійно. Раніше порт також був перелічений, якщо адаптер працює як розширення веб-екземпляра і не відкриває жодного порту",
+        "zh-cn": "仅当适配器自行运行时，js-controller 8 才会列出实例使用的 Web 服务器端口。以前，如果适配器作为 Web 实例的扩展运行且未打开任何端口，则也会列出该端口"
+      },
       "4.0.4": {
         "en": "Admin 7.6.20 or newer is required now",
         "de": "Admin 7.6.20 oder neuer ist nötig",
@@ -80,19 +93,6 @@
         "pl": "Dodano wsparcie dla 'Akcesoria - Control- Allow- Pochodzenie'\nUsunięto informacje o szyfrowaniu listów\nDodano podstawowe i uwierzytelnianie OAuth2\nWdrożona odpowiedź JSONP\nWdrożony względny czas zapytania",
         "uk": "Додано підтримку \"Access-Control-Allow-Origin\" Р\nВилучена інформація\nДодано базову та автентифікацію OAuth2\nРеалізовано відповідь JSONP\nРеалізовано відносні часи для запиту",
         "zh-cn": "添加对“ 访问控制- Allow- Origin” 的支持  '\n删除后允许加密信息\n添加基本认证和 OAuth2 认证\n已执行的JSONP反应\n已执行查询的相对时间"
-      },
-      "3.0.5": {
-        "en": "Corrected the indication of running mode in admin\nCorrected the writing of numeric values\nClear cache after 10 minutes",
-        "de": "Korrektur der Anzeige des Betriebsmodus in admin\nKorrektur des Schreibens von numerischen Werten\nCache nach 10 Minuten",
-        "ru": "Исправлено указание режима работы в админ\nИсправлено написание числовых значений\nЧистый кэш через 10 минут",
-        "pt": "Corrigido a indicação do modo de execução no admin\nCorrigido a escrita de valores numéricos\nLimpar o cache após 10 minutos",
-        "nl": "De indicatie van de lopende modus in admin gecorrigeerd\nGecorrigeerd schrijven van numerieke waarden\nCache wissen na 10 minuten",
-        "fr": "Correction de l'indication du mode d'exécution en admin\nCorrection de l'écriture des valeurs numériques\nEffacer le cache après 10 minutes",
-        "it": "Corretto l'indicazione della modalità di esecuzione in admin\nCorretto la scrittura dei valori numerici\nCancella la cache dopo 10 minuti",
-        "es": "Corregido la indicación del modo de funcionamiento en admin\nCorregido la escritura de valores numéricos\nCaché transparente después de 10 minutos",
-        "pl": "Poprawiono wskazanie trybu pracy w admin\nKorekta zapisu wartości liczbowych\nWyczyść pamięć podręczną po 10 minutach",
-        "uk": "Виправлено показання режиму роботи в адміні\nВиправлено написання нумеричних значень\nОчистити кеш через 10 хвилин",
-        "zh-cn": "纠正管理器中运行模式的提示\n更正数值的写入\n10分钟后清除缓存"
       }
     },
     "titleLang": {
