@@ -6,6 +6,7 @@ import bodyParser from 'body-parser';
 import { Adapter, type AdapterOptions, EXIT_CODES } from '@iobroker/adapter-core';
 import { createOAuth2Server, WebServer } from '@iobroker/webserver';
 import { SimpleAPI, type Server } from './lib/SimpleAPI';
+import { registerTcpPort } from './lib/usedResources';
 import type { SimpleApiAdapterConfig } from './types';
 
 interface WebStructure {
@@ -198,7 +199,11 @@ export class SimpleApiAdapter extends Adapter {
                             !this.config.bind || this.config.bind === '0.0.0.0'
                                 ? undefined
                                 : this.config.bind || undefined,
-                            () => (serverListening = true),
+                            () => {
+                                serverListening = true;
+                                // only after the port was really opened, so js-controller 8 shows it as used
+                                void registerTcpPort(this, port, this.config.bind);
+                            },
                         );
 
                         this.log.info(`http${this.config.secure ? 's' : ''} server listening on port ${port}`);
