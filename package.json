@@ -44,7 +44,7 @@
     "@iobroker/legacy-testing": "^4.0.1",
     "@iobroker/testing": "^6.3.4",
     "@iobroker/types": "^7.2.5",
-    "@types/body-parser": "^1.19.6",
+    "@types/body-parser": "^2.2.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.7",
