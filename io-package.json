@@ -141,6 +141,13 @@
     ],
     "enabled": true,
     "compact": true,
+    "redundancy": {
+      "supportedModes": [
+        "cold",
+        "warm"
+      ],
+      "mode": "warm"
+    },
     "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.simple-api/master/admin/simple-api.svg",
     "type": "communication",
     "stopBeforeUpdate": true,

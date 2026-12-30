@@ -629,6 +629,9 @@ This adapter supports the following types of authentication:
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
+
 ### 4.0.5 (2026-12-04)
 - (@GermanBluefox) js-controller 8 lists the port of the web server as used by the instance only if the adapter runs on its own. Before, the port was listed as well, if the adapter runs as an extension of a web instance and opens no port
 
