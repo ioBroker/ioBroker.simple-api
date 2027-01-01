@@ -7,7 +7,7 @@
     "email": "dogafox@gmail.com"
   },
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.22.2"
   },
   "contributors": [
     {
@@ -29,8 +29,8 @@
     "url": "https://github.com/ioBroker/ioBroker.simple-api"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3",
-    "@iobroker/webserver": "^3.4.0",
+    "@iobroker/adapter-core": "^4.0.0",
+    "@iobroker/webserver": "^3.7.0",
     "body-parser": "^2.4.0",
     "cookie-parser": "^1.4.7",
     "express": "^5.3.0"
@@ -39,15 +39,15 @@
     "@alcalzone/release-script": "^5.2.1",
     "@alcalzone/release-script-plugin-iobroker": "^5.2.0",
     "@alcalzone/release-script-plugin-license": "^5.2.2",
-    "@iobroker/adapter-dev": "^1.5.0",
+    "@iobroker/adapter-dev": "^2.0.0",
     "@iobroker/eslint-config": "^2.3.4",
-    "@iobroker/legacy-testing": "^4.0.1",
-    "@iobroker/testing": "^6.3.4",
-    "@iobroker/types": "^7.2.5",
-    "@types/body-parser": "^1.19.6",
+    "@iobroker/legacy-testing": "^4.0.2",
+    "@iobroker/testing": "^6.3.6",
+    "@iobroker/types": "^8.0.5",
+    "@types/body-parser": "^2.2.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "typescript": "~6.0.3"
   },
   "bugs": {

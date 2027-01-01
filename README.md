@@ -632,6 +632,8 @@ This adapter supports the following types of authentication:
 ### **WORK IN PROGRESS**
 - (@Apollon77) Revised all texts and the translations
 - (@GermanBluefox) Corrected the command `search` via POST (used by Grafana): it lists only the states of the data source again, and all states only if "List all states" is active. Since 3.0.0 it was the other way around
+- (@GermanBluefox) Node.js 22.22.2 or newer is required now
+- (@GermanBluefox) Updated packages
 
 ### 4.0.5 (2026-12-04)
 - (@GermanBluefox) js-controller 8 lists the port of the web server as used by the instance only if the adapter runs on its own. Before, the port was listed as well, if the adapter runs as an extension of a web instance and opens no port
