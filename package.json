@@ -65,7 +65,7 @@
     "test": "npm run test:package && npm run test:integration",
     "test:package": "node node_modules/mocha/bin/mocha test/testPackageFiles.js --exit",
     "test:integration": "node node_modules/mocha/bin/mocha test/integration.js --exit && npm run test:api",
-    "test:api": "node node_modules/mocha/bin/mocha test/testApi.js test/testApiAsLimitedUser.js test/testApiAsUser.js test/testApiAsUserNoRights.js test/testSsl.js --exit",
+    "test:api": "node node_modules/mocha/bin/mocha test/testSearch.js test/testApi.js test/testApiAsLimitedUser.js test/testApiAsUser.js test/testApiAsUserNoRights.js test/testSsl.js --exit",
     "check": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json && node tasks",
     "lint": "eslint -c eslint.config.mjs",

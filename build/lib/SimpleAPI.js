@@ -524,12 +524,12 @@ class SimpleAPI {
                 break;
             }
             case 'search':
-                if (this.config.dataSource && this.config.allDatapoints) {
-                    const result = await this.adapter.sendToAsync(this.config.dataSource, 'getEnabledDPs');
-                    this.doResponse(res, 'json', Object.keys(result), query);
-                }
-                else {
-                    try {
+                try {
+                    if (this.config.dataSource && !this.config.allDatapoints) {
+                        const result = await this.adapter.sendToAsync(this.config.dataSource, 'getEnabledDPs');
+                        this.doResponse(res, 'json', Object.keys(result || {}), query);
+                    }
+                    else {
                         const target = JSON.parse(body).target || '';
                         this.adapter.log.debug(`[SEARCH] target = ${target}`);
                         const list = await this.adapter.getForeignStatesAsync(values.pattern || `${target}*`, {
@@ -539,13 +539,13 @@ class SimpleAPI {
                         oId = Object.keys(list);
                         this.doResponse(res, 'json', oId, query);
                     }
-                    catch (err) {
-                        if (err.includes(ERROR_PERMISSION)) {
-                            this.doErrorResponse(res, 'json', 403, err);
-                        }
-                        else {
-                            this.doErrorResponse(res, 'json', 500, err);
-                        }
+                }
+                catch (err) {
+                    if (err.toString().includes(ERROR_PERMISSION)) {
+                        this.doErrorResponse(res, 'json', 403, err.toString());
+                    }
+                    else {
+                        this.doErrorResponse(res, 'json', 500, err.toString());
                     }
                 }
                 break;
