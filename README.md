@@ -166,7 +166,7 @@ or
 
 ### search
 If a data source (History, SQL) in the configuration is set, then only the data points known to the data source are listed.
-If the option 'List all data points' has been activated or no data source has been specified, all data points will be listed.
+If the option 'List all states' has been activated or no data source has been specified, all data points will be listed.
 This command is needed for the Grafana JSON / SimpleJSON Plugin.
 
 ### query
@@ -496,7 +496,7 @@ Get all control objects of adapter system.adapter.admin.0:
 
 ### search
 If a data source (History, SQL) in the configuration is set, then only the data points known to the data source are listed.
-If the option 'List all data points' has been activated or no data source has been specified, all data points will be listed.
+If the option 'List all states' has been activated or no data source has been specified, all data points will be listed.
 
 `http://ip:8087/search?pattern=system.adapter.admin.0*&prettyPrint` =>
 
@@ -630,6 +630,7 @@ This adapter supports the following types of authentication:
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
+- (@Apollon77) Revised all texts and the translations
 - (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
 
 ### 4.0.5 (2026-12-04)
