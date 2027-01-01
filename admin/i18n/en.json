@@ -1,5 +1,5 @@
 {
-    "Allow only when User is Owner": "Allow only when User is Owner",
+    "Allow only when User is Owner": "Allow only when the user is the owner",
     "Allow origin (CORS)": "Allow origin (CORS)",
     "Authentication": "Authentication",
     "Chained certificate": "Chained certificate",
@@ -8,14 +8,15 @@
     "IP": "IP",
     "Ignore warning": "Ignore warning",
     "List all datapoints": "List all states",
-    "Main settings": "Main settings",
+    "Main settings": "General settings",
     "Port": "Port",
     "Private certificate": "Private certificate",
     "Public certificate": "Public certificate",
-    "Run as": "Execute as user",
+    "Run as": "Run as",
     "Secure(HTTPS)": "Secure (HTTPS)",
     "Select data source": "Select data source",
-    "Unsecure_Auth": "The password will be sent unencrypted via an unsecure connection. To protect your passwords enable the secure connection (HTTPS)!",
+    "Unsecure_Auth": "The password is sent unencrypted over an insecure connection. To protect your passwords, enable the secure connection (HTTPS)!",
     "Warning!": "Warning!",
-    "enable_authentication_with_cors": "You can define here the \"Access-Control-Allow-Origin\" header. It is suggested to enable authentication if you plan to access it from outside."
+    "enable_authentication_with_cors": "You can define here the \"Access-Control-Allow-Origin\" header. It is suggested to enable authentication if you plan to access it from outside.",
+    "Undo": "Undo"
 }
