@@ -166,7 +166,7 @@ or
 
 ### search
 If a data source (History, SQL) in the configuration is set, then only the data points known to the data source are listed.
-If the option 'List all data points' has been activated or no data source has been specified, all data points will be listed.
+If the option 'List all states' has been activated or no data source has been specified, all data points will be listed.
 This command is needed for the Grafana JSON / SimpleJSON Plugin.
 
 ### query
@@ -496,7 +496,7 @@ Get all control objects of adapter system.adapter.admin.0:
 
 ### search
 If a data source (History, SQL) in the configuration is set, then only the data points known to the data source are listed.
-If the option 'List all data points' has been activated or no data source has been specified, all data points will be listed.
+If the option 'List all states' has been activated or no data source has been specified, all data points will be listed.
 
 `http://ip:8087/search?pattern=system.adapter.admin.0*&prettyPrint` =>
 
@@ -629,6 +629,9 @@ This adapter supports the following types of authentication:
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@Apollon77) Revised all texts and the translations
+
 ### 4.0.5 (2026-12-04)
 - (@GermanBluefox) js-controller 8 lists the port of the web server as used by the instance only if the adapter runs on its own. Before, the port was listed as well, if the adapter runs as an extension of a web instance and opens no port
 
