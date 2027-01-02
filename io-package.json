@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "simple-api",
-    "version": "5.0.0",
+    "version": "5.1.0",
     "news": {
+      "5.1.0": {
+        "en": "Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds",
+        "de": "Redundantes Paar von js-controller: unterstützt den Modus `warm`. Die Instanz läuft auf dem zweiten Host bereits und übernimmt innerhalb weniger Sekunden",
+        "ru": "Резервированная пара js-controller: поддерживается режим `warm`. Экземпляр уже запущен на втором хосте и берёт на себя работу в течение нескольких секунд",
+        "pt": "Par redundante de js-controller: suporta o modo `warm`. A instância já está em execução no segundo host e assume o controlo em poucos segundos",
+        "nl": "Redundant paar van js-controller: ondersteunt de modus `warm`. De instantie draait al op de tweede host en neemt het binnen enkele seconden over",
+        "fr": "Paire redondante de js-controller : prend en charge le mode `warm`. L'instance fonctionne déjà sur le second hôte et prend le relais en quelques secondes",
+        "it": "Coppia ridondante di js-controller: supporta la modalità `warm`. L'istanza è già in esecuzione sul secondo host e subentra in pochi secondi",
+        "es": "Par redundante de js-controller: admite el modo `warm`. La instancia ya se ejecuta en el segundo host y toma el relevo en pocos segundos",
+        "pl": "Redundantna para js-controller: obsługuje tryb `warm`. Instancja działa już na drugim hoście i przejmuje pracę w ciągu kilku sekund",
+        "uk": "Резервована пара js-controller: підтримується режим `warm`. Екземпляр уже працює на другому хості й перебирає роботу протягом кількох секунд",
+        "zh-cn": "js-controller 冗余对：支持 `warm` 模式。实例已在第二台主机上运行，并在几秒钟内接管"
+      },
       "5.0.0": {
         "en": "Revised all texts and the translations\nCorrected the command `search` via POST (used by Grafana): it lists only the states of the data source again, and all states only if \"List all states\" is active. Since 3.0.0 it was the other way around\nNode.js 22.22.2 or newer is required now\nUsers with two-factor authentication cannot log in with basic authentication or with `user` and `pass` in the URL anymore. They need an OAuth2 token\nUpdated packages\njs-controller 8 lists the port of the web server only once. Before, it was reported twice",
         "de": "Alle Texte und die Übersetzungen überarbeitet\nBefehl `search` per POST (von Grafana verwendet) korrigiert: Er listet wieder nur die Zustände der Datenquelle auf und nur dann alle Zustände, wenn „Alle Zustände auflisten“ aktiv ist. Seit 3.0.0 war es umgekehrt\nNode.js 22.22.2 oder neuer ist jetzt erforderlich\nBenutzer mit Zwei-Faktor-Authentifizierung können sich nicht mehr per Basic-Authentifizierung oder mit `user` und `pass` in der URL anmelden. Sie benötigen ein OAuth2-Token\nPakete aktualisiert\njs-controller 8 führt den Port des Webservers nur noch einmal auf. Vorher wurde er doppelt gemeldet",
@@ -80,19 +93,6 @@
         "pl": "Adapter wymaga teraz Node.js >= 22.\nNaprawiono `set` i `toggle` z `wait`: żądanie nie otrzymywało odpowiedzi, a subskrypcja stanu nigdy nie była anulowana. Teraz odpowiedzią jest potwierdzony stan lub `null`, jeśli sterownik nie potwierdzi na czas, zgodnie z dokumentacją\nPublikowanie w npm odbywa się teraz przez trusted publishing: wersji 4.0.0 nie udało się opublikować ze starym tokenem npm",
         "uk": "Тепер адаптер потребує Node.js >= 22.\nВиправлено `set` і `toggle` з `wait`: запит не отримував відповіді, а підписка на стан ніколи не скасовувалася. Тепер відповіддю є підтверджений стан або `null`, якщо драйвер не підтвердить вчасно, як описано в документації\nПублікація в npm тепер виконується через trusted publishing: 4.0.0 не вдалося опублікувати зі старим токеном npm",
         "zh-cn": "适配器现在需要 Node.js >= 22。\n修复了带 `wait` 的 `set` 和 `toggle`：请求得不到响应，且从未取消对状态的订阅。现在按文档所述，返回已确认的状态；如果驱动程序未及时确认，则返回 `null`\n发布到 npm 现在通过 trusted publishing 进行：4.0.0 无法使用旧的 npm 令牌发布"
-      },
-      "3.0.7": {
-        "en": "corrected reading of history data",
-        "de": "Lesen von Verlaufsdaten korrigiert",
-        "ru": "Исправлено чтение данных истории",
-        "pt": "Corrigida a leitura de dados do histórico",
-        "nl": "Lezen van historische gegevens gecorrigeerd",
-        "fr": "Correction de la lecture des données d'historique",
-        "it": "Corretta la lettura dei dati storici",
-        "es": "Corregida la lectura de datos del historial",
-        "pl": "Poprawiono odczyt danych historycznych",
-        "uk": "Виправлено читання даних історії",
-        "zh-cn": "修正了历史数据的读取"
       }
     },
     "titleLang": {

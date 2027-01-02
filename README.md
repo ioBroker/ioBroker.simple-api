@@ -629,7 +629,7 @@ This adapter supports the following types of authentication:
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 5.1.0 (2027-01-02)
 - (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
 
 ### 5.0.0 (2027-01-02)
@@ -650,12 +650,6 @@ This adapter supports the following types of authentication:
 - (@GermanBluefox) Admin 7.6.17 or newer is required now
 - (@GermanBluefox) The adapter does not call `process.exit()` anymore, which would stop the whole host in compact mode
 - (@GermanBluefox) Added the missing sizes and the missing translation in the settings dialog
-
-### 4.0.2 (2026-11-06)
-- (iobroker-bot) Adapter requires node.js >= 22.19.0 now
-- (@GermanBluefox) Updated packages
-- (@GermanBluefox) Fixed POST requests with authentication: a request with a form or JSON body never got an answer (#316)
-- (@GermanBluefox) `setBulk` and `setValueFromBody` convert the values to the type of the datapoint: a number like `21.0` was written as text into a number state (#245, #298)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
