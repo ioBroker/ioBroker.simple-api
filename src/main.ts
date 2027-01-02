@@ -54,6 +54,9 @@ export class SimpleApiAdapter extends Adapter {
     }
 
     async main(): Promise<void> {
+        // On the slave of a redundant pair everything is loaded, but the server starts when its host is the master
+        await (this as { redundancy?: { whenActive?: () => Promise<void> } }).redundancy?.whenActive?.();
+
         if (this.config.webInstance) {
             console.log('Adapter runs as a part of web service');
             this.log.warn('Adapter runs as a part of web service');
