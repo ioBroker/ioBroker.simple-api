@@ -629,10 +629,11 @@ This adapter supports the following types of authentication:
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 5.0.0 (2027-01-02)
 - (@Apollon77) Revised all texts and the translations
 - (@GermanBluefox) Corrected the command `search` via POST (used by Grafana): it lists only the states of the data source again, and all states only if "List all states" is active. Since 3.0.0 it was the other way around
 - (@GermanBluefox) Node.js 22.22.2 or newer is required now
+- (@GermanBluefox) Users with two-factor authentication cannot log in with basic authentication or with `user` and `pass` in the URL anymore. They need an OAuth2 token
 - (@GermanBluefox) Updated packages
 - (@GermanBluefox) js-controller 8 lists the port of the web server only once. Before, it was reported twice
 
@@ -653,15 +654,12 @@ This adapter supports the following types of authentication:
 - (@GermanBluefox) Fixed POST requests with authentication: a request with a form or JSON body never got an answer (#316)
 - (@GermanBluefox) `setBulk` and `setValueFromBody` convert the values to the type of the datapoint: a number like `21.0` was written as text into a number state (#245, #298)
 
-### 4.0.1 (2026-11-06)
-- (@GermanBluefox) Publishing to npm goes through trusted publishing now: 4.0.0 could not be published with the old npm token
-
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
 ## License
 The MIT License (MIT)
 
-Copyright (c) 2015-2026 bluefox <dogafox@gmail.com>
+Copyright (c) 2015-2027 bluefox <dogafox@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
