@@ -631,6 +631,10 @@ This adapter supports the following types of authentication:
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@Apollon77) Revised all texts and the translations
+- (@GermanBluefox) Corrected the command `search` via POST (used by Grafana): it lists only the states of the data source again, and all states only if "List all states" is active. Since 3.0.0 it was the other way around
+- (@GermanBluefox) Node.js 22.22.2 or newer is required now
+- (@GermanBluefox) Updated packages
+- (@GermanBluefox) js-controller 8 lists the port of the web server only once. Before, it was reported twice
 - (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
 
 ### 4.0.5 (2026-12-04)

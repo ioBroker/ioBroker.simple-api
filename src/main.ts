@@ -6,7 +6,6 @@ import bodyParser from 'body-parser';
 import { Adapter, type AdapterOptions, EXIT_CODES } from '@iobroker/adapter-core';
 import { createOAuth2Server, WebServer } from '@iobroker/webserver';
 import { SimpleAPI, type Server } from './lib/SimpleAPI';
-import { registerTcpPort } from './lib/usedResources';
 import type { SimpleApiAdapterConfig } from './types';
 
 interface WebStructure {
@@ -203,9 +202,8 @@ export class SimpleApiAdapter extends Adapter {
                                 ? undefined
                                 : this.config.bind || undefined,
                             () => {
+                                // @iobroker/webserver reports the opened port to js-controller 8 itself
                                 serverListening = true;
-                                // only after the port was really opened, so js-controller 8 shows it as used
-                                void registerTcpPort(this, port, this.config.bind);
                             },
                         );
 

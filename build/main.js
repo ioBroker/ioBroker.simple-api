@@ -11,7 +11,6 @@ const body_parser_1 = __importDefault(require("body-parser"));
 const adapter_core_1 = require("@iobroker/adapter-core");
 const webserver_1 = require("@iobroker/webserver");
 const SimpleAPI_1 = require("./lib/SimpleAPI");
-const usedResources_1 = require("./lib/usedResources");
 class SimpleApiAdapter extends adapter_core_1.Adapter {
     webServer = {
         app: null,
@@ -171,9 +170,8 @@ class SimpleApiAdapter extends adapter_core_1.Adapter {
                     this.webServer.server.listen(port, !this.config.bind || this.config.bind === '0.0.0.0'
                         ? undefined
                         : this.config.bind || undefined, () => {
+                        // @iobroker/webserver reports the opened port to js-controller 8 itself
                         serverListening = true;
-                        // only after the port was really opened, so js-controller 8 shows it as used
-                        void (0, usedResources_1.registerTcpPort)(this, port, this.config.bind);
                     });
                     this.log.info(`http${this.config.secure ? 's' : ''} server listening on port ${port}`);
                 }

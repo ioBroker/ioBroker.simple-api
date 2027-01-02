@@ -18,5 +18,5 @@
     "Unsecure_Auth": "La password viene inviata non cifrata tramite una connessione non sicura. Per proteggere le password, abilitare la connessione sicura (HTTPS)!",
     "Warning!": "Avviso!",
     "enable_authentication_with_cors": "Qui è possibile impostare l'intestazione \"Access-Control-Allow-Origin\". Per un accesso dall'esterno si consiglia di abilitare l'autenticazione.",
-    "Undo": "Annulla"
+    "Undo": "Annulla modifica"
 }

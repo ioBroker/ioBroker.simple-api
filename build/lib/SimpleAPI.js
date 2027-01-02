@@ -213,6 +213,16 @@ class SimpleAPI {
         }
         return date.getTime();
     }
+    /**
+     * Options for reading and writing states and objects with the rights of the user.
+     *
+     * js-controller evaluates `limitToOwnerRights`, but the types of js-controller 8 do not list it for these functions
+     *
+     * @param user the user that sent the request
+     */
+    getAccessOptions(user) {
+        return { user, limitToOwnerRights: this.config.onlyAllowWhenUserIsOwner };
+    }
     async isAuthenticated(req, query) {
         // Authenticated via OAuth2
         if (req.user) {
@@ -446,10 +456,7 @@ class SimpleAPI {
                 }
                 else {
                     const value = SimpleAPI.convertValue(values[stateId], await this.getStateType(id, user));
-                    await this.adapter.setForeignStateAsync(id, value, !!query.ack, {
-                        user,
-                        limitToOwnerRights: this.config.onlyAllowWhenUserIsOwner,
-                    });
+                    await this.adapter.setForeignStateAsync(id, value, !!query.ack, this.getAccessOptions(user));
                     response[i] = { id, val: value };
                     this.adapter.log.debug(`Add to Response: ${JSON.stringify(response[i])}`);
                 }
@@ -524,28 +531,25 @@ class SimpleAPI {
                 break;
             }
             case 'search':
-                if (this.config.dataSource && this.config.allDatapoints) {
-                    const result = await this.adapter.sendToAsync(this.config.dataSource, 'getEnabledDPs');
-                    this.doResponse(res, 'json', Object.keys(result), query);
-                }
-                else {
-                    try {
+                try {
+                    if (this.config.dataSource && !this.config.allDatapoints) {
+                        const result = await this.adapter.sendToAsync(this.config.dataSource, 'getEnabledDPs');
+                        this.doResponse(res, 'json', Object.keys(result || {}), query);
+                    }
+                    else {
                         const target = JSON.parse(body).target || '';
                         this.adapter.log.debug(`[SEARCH] target = ${target}`);
-                        const list = await this.adapter.getForeignStatesAsync(values.pattern || `${target}*`, {
-                            user,
-                            limitToOwnerRights: this.config.onlyAllowWhenUserIsOwner,
-                        });
+                        const list = await this.adapter.getForeignStatesAsync(values.pattern || `${target}*`, this.getAccessOptions(user));
                         oId = Object.keys(list);
                         this.doResponse(res, 'json', oId, query);
                     }
-                    catch (err) {
-                        if (err.includes(ERROR_PERMISSION)) {
-                            this.doErrorResponse(res, 'json', 403, err);
-                        }
-                        else {
-                            this.doErrorResponse(res, 'json', 500, err);
-                        }
+                }
+                catch (err) {
+                    if (err.toString().includes(ERROR_PERMISSION)) {
+                        this.doErrorResponse(res, 'json', 403, err.toString());
+                    }
+                    else {
+                        this.doErrorResponse(res, 'json', 500, err.toString());
                     }
                 }
                 break;
@@ -683,10 +687,7 @@ class SimpleAPI {
     }
     async getState(idOrName, user, query) {
         const result = await this.findState(idOrName, user);
-        const state = (await this.adapter.getForeignStateAsync(result.id, {
-            user,
-            limitToOwnerRights: this.config.onlyAllowWhenUserIsOwner,
-        })) || null;
+        const state = (await this.adapter.getForeignStateAsync(result.id, this.getAccessOptions(user))) || null;
         if (query.timeRFC3339 && state?.ts) {
             state.ts = new Date(state.ts).toISOString();
             if (state.lc) {
@@ -790,10 +791,7 @@ class SimpleAPI {
             if (wait) {
                 await this.adapter.subscribeForeignStatesAsync(id);
             }
-            await this.adapter.setForeignStateAsync(id, value, query.ack, {
-                user,
-                limitToOwnerRights: this.config.onlyAllowWhenUserIsOwner,
-            });
+            await this.adapter.setForeignStateAsync(id, value, query.ack, this.getAccessOptions(user));
             if (!wait) {
                 this.doResponse(res, responseType, { id, value, val: value }, query);
             }
@@ -1270,10 +1268,7 @@ class SimpleAPI {
                         this.adapter.log.debug(`GET-${command} for id=${id}, oid=${names[n]}, value=${values[names[n]]}`);
                         const value = SimpleAPI.convertValue(values[names[n]], await this.getStateType(id, user));
                         try {
-                            await this.adapter.setForeignStateAsync(id, value, query.ack, {
-                                user,
-                                limitToOwnerRights: this.config.onlyAllowWhenUserIsOwner,
-                            });
+                            await this.adapter.setForeignStateAsync(id, value, query.ack, this.getAccessOptions(user));
                             response[n] = { id: id, val: value, value };
                             this.adapter.log.debug(`Add to Response-Get: ${JSON.stringify(response[n])}`);
                         }
@@ -1299,10 +1294,7 @@ class SimpleAPI {
             case 'getObjects':
             case 'objects': {
                 try {
-                    const list = await this.adapter.getForeignObjectsAsync(values.pattern || varsName || '*', query.type || null, {
-                        user,
-                        limitToOwnerRights: this.config.onlyAllowWhenUserIsOwner,
-                    });
+                    const list = await this.adapter.getForeignObjectsAsync(values.pattern || varsName || '*', query.type || null, this.getAccessOptions(user));
                     if (values.pattern?.includes('*') && !values.pattern.match(/\*$/)) {
                         // pattern to regex
                         const reg = new RegExp(values.pattern.replace(/\./g, '\\.').replace(/\*/g, '.*'));
@@ -1331,10 +1323,7 @@ class SimpleAPI {
             case 'getStates':
             case 'states': {
                 try {
-                    const list = await this.adapter.getForeignStatesAsync(values.pattern || varsName || '*', {
-                        user,
-                        limitToOwnerRights: this.config.onlyAllowWhenUserIsOwner,
-                    });
+                    const list = await this.adapter.getForeignStatesAsync(values.pattern || varsName || '*', this.getAccessOptions(user));
                     this.doResponse(res, responseType, list, query);
                 }
                 catch (err) {
@@ -1355,10 +1344,7 @@ class SimpleAPI {
                     }
                     else {
                         this.adapter.log.debug(`[SEARCH] target = ${varsName}`);
-                        const list = await this.adapter.getForeignStatesAsync(values.pattern || varsName || '*', {
-                            user,
-                            limitToOwnerRights: this.config.onlyAllowWhenUserIsOwner,
-                        });
+                        const list = await this.adapter.getForeignStatesAsync(values.pattern || varsName || '*', this.getAccessOptions(user));
                         this.doResponse(res, responseType, Object.keys(list), query);
                     }
                 }

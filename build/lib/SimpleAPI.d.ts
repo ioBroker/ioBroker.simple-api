@@ -58,6 +58,14 @@ export declare class SimpleAPI {
         language?: ioBroker.Languages;
     }, adapter: ioBroker.Adapter, instanceSettings: ioBroker.InstanceObject, app?: Express);
     static convertRelativeTime(relativeTime: string | undefined): number | null;
+    /**
+     * Options for reading and writing states and objects with the rights of the user.
+     *
+     * js-controller evaluates `limitToOwnerRights`, but the types of js-controller 8 do not list it for these functions
+     *
+     * @param user the user that sent the request
+     */
+    private getAccessOptions;
     isAuthenticated(req: Request & {
         user?: string;
     }, query: SimpleApiQuery): Promise<boolean>;

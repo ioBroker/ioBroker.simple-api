@@ -10,13 +10,13 @@
     "List all datapoints": "Выводить все состояния",
     "Main settings": "Общие настройки",
     "Port": "Порт",
-    "Private certificate": "Приватный сертификат",
-    "Public certificate": "Публичный сертификат",
+    "Private certificate": "Закрытый сертификат",
+    "Public certificate": "Открытый сертификат",
     "Run as": "Выполнять от имени",
     "Secure(HTTPS)": "Защищённое соединение (HTTPS)",
     "Select data source": "Выбрать источник данных",
     "Unsecure_Auth": "Пароль передаётся без шифрования по незащищённому соединению. Для защиты паролей необходимо включить защищённое соединение (HTTPS)!",
-    "Warning!": "Внимание!",
+    "Warning!": "Предупреждение!",
     "enable_authentication_with_cors": "Здесь можно задать заголовок «Access-Control-Allow-Origin». Для доступа извне рекомендуется включить аутентификацию.",
     "Undo": "Отменить"
 }
